@@ -1,0 +1,71 @@
+{
+  "name": "dsh-srpgb-lite",
+  "version": "0.1.0",
+  "description": "Lightweight pure-tool single-brain DSH-TUI tactical SRPG co-pilot & native Whale-Girl desktop pet plugin for Windows 10 (Frosthaven edition: Win10 offline OCR, 2D UI steady-state gate, Unity 70ms hover, 3-mode native duplex voice + CapsLock PTT, Ctrl+Alt+A seamless takeover, and zero-residue exit).",
+  "type": "module",
+  "main": "src/index.js",
+  "icon": "./assets/pet/pet-happy.png",
+  "bin": {
+    "dsh-srpgb-lite": "./bin/dsh-srpgb-lite.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./engine": "./src/engine.js",
+    "./locale/*.json": "./locale/*.json",
+    "./locale/*": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "assets/pet",
+    "bin",
+    "guides",
+    "locale",
+    "native",
+    "src",
+    "cordis.patch.yml",
+    "PATCHES.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "acceptance": "pwsh -NoProfile -File ./tests/acceptance/run-acceptance.ps1",
+    "release:check": "pwsh -NoProfile -File ./scripts/release-check.ps1",
+    "doctor": "node ./bin/dsh-srpgb-lite.js doctor",
+    "build:native": "node ./bin/dsh-srpgb-lite.js build-native",
+    "install:dsh": "node ./bin/dsh-srpgb-lite.js install-dsh dsh-tui"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.1 <1.0.0",
+      "profiles": [
+        "dsh-tui",
+        "tui",
+        "headless",
+        "desktop"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-tui",
+    "dsh-plugin",
+    "deepseek-harness",
+    "frosthaven",
+    "srpg",
+    "tactical-copilot",
+    "desktop-pet",
+    "windows-ocr",
+    "voice"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.3.0-rc.1 <1.0.0"
+  },
+  "license": "MIT",
+  "dependencies": {}
+}
